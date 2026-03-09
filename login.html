@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #020617, #1e293b);
+    color: white;
+}
+
+.container {
+    width: 350px;
+    margin: 120px auto;
+    background: #020617;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #ffcc00;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#errorMsg {
+    color: red;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 style="text-align:center;">Login</h2>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <!-- IMPORTANT: type="button" -->
+    <button type="button" onclick="login()">Login</button>
+
+    <p id="errorMsg"></p>
+</div>
+
+<script>
+function login() {
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let error = document.getElementById("errorMsg");
+
+    error.innerText = "";
+
+    if (email === "" || password === "") {
+        error.innerText = "Please enter email and password";
+        return;
+    }
+
+    // SIMPLE PROJECT LOGIN (no database)
+    if (email.includes("@")) {
+        window.location.href = "dashboard.html";
+    } else {
+        error.innerText = "Invalid Email";
+    }
+}
+</script>
+
+</body>
+</html>

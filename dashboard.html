@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #020617, #1e293b);
+    color: white;
+    text-align: center;
+}
+
+header {
+    background: #020617;
+    padding: 15px;
+    font-size: 22px;
+    color: #ffcc00;
+}
+
+.container {
+    margin-top: 80px;
+}
+
+.card {
+    background: #020617;
+    width: 320px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #ffcc00;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e6b800;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    Smart Assessment Dashboard
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3>Welcome</h3>
+
+        <!-- ✅ CLICKABLE BUTTONS -->
+        <button onclick="openQuestionBank()">Question Bank</button>
+        <button onclick="startTest()">Start Test</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script>
+function openQuestionBank() {
+    window.location.href = "questionbank.html";
+}
+
+function startTest() {
+    window.location.href = "test.html";
+}
+
+function logout() {
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

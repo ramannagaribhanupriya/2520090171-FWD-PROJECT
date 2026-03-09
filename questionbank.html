@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question Bank</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #020617, #1e293b);
+    color: white;
+    margin: 0;
+}
+
+header {
+    background: #020617;
+    padding: 15px;
+    text-align: center;
+    color: #ffcc00;
+    font-size: 22px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.card {
+    background: #020617;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+}
+
+button {
+    background: #ffcc00;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>Question Bank</header>
+
+<div class="container">
+
+<div class="card">
+    <h3>Add Question</h3>
+    <input id="q" placeholder="Enter Question">
+    <input id="o1" placeholder="Option 1">
+    <input id="o2" placeholder="Option 2">
+    <input id="o3" placeholder="Option 3">
+    <input id="o4" placeholder="Option 4">
+    <button onclick="addQuestion()">Add</button>
+</div>
+
+<div class="card">
+    <h3>Stored Questions</h3>
+    <div id="list"></div>
+</div>
+
+<button onclick="goBack()">Back to Dashboard</button>
+
+</div>
+
+<script>
+let questions = JSON.parse(localStorage.getItem("questions")) || [];
+
+function addQuestion() {
+    let q = document.getElementById("q").value;
+    let o1 = document.getElementById("o1").value;
+    let o2 = document.getElementById("o2").value;
+    let o3 = document.getElementById("o3").value;
+    let o4 = document.getElementById("o4").value;
+
+    if (!q || !o1 || !o2 || !o3 || !o4) {
+        alert("Fill all fields");
+        return;
+    }
+
+    questions.push({ question: q, options: [o1,o2,o3,o4] });
+    localStorage.setItem("questions", JSON.stringify(questions));
+    show();
+}
+
+function show() {
+    let html = "";
+    questions.forEach((q,i)=>{
+        html += `<p>${i+1}. ${q.question}</p>`;
+    });
+    document.getElementById("list").innerHTML = html || "No questions";
+}
+
+function goBack() {
+    window.location.href = "dashboard.html";
+}
+
+show();
+</script>
+
+</body>
+</html>

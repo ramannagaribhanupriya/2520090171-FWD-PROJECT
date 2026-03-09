@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient( to right, #020617, #1e293b);
+    color: white;
+}
+
+header {
+    background: #020617;
+    padding: 15px;
+    text-align: center;
+    color: #ffcc00;
+    font-size: 22px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: #020617;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.question {
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #ffcc00;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>Online Test</header>
+
+<div class="container" id="testBox">
+
+    <!-- QUESTIONS -->
+    <div class="question">
+        <p>1. Which data structure follows FIFO?</p>
+        <input type="radio" name="q1" value="0"> Stack<br>
+        <input type="radio" name="q1" value="1"> Queue<br>
+        <input type="radio" name="q1" value="2"> Tree<br>
+    </div>
+
+    <div class="question">
+        <p>2. Which data structure follows LIFO?</p>
+        <input type="radio" name="q2" value="0"> Queue<br>
+        <input type="radio" name="q2" value="1"> Stack<br>
+        <input type="radio" name="q2" value="2"> Array<br>
+    </div>
+
+    <div class="question">
+        <p>3. Which data structure uses index?</p>
+        <input type="radio" name="q3" value="0"> Stack<br>
+        <input type="radio" name="q3" value="1"> Queue<br>
+        <input type="radio" name="q3" value="2"> Array<br>
+    </div>
+
+    <div class="question">
+        <p>4. Which data structure is used in recursion?</p>
+        <input type="radio" name="q4" value="0"> Stack<br>
+        <input type="radio" name="q4" value="1"> Queue<br>
+        <input type="radio" name="q4" value="2"> Tree<br>
+    </div>
+
+    <div class="question">
+        <p>5. Which is a linear data structure?</p>
+        <input type="radio" name="q5" value="0"> Tree<br>
+        <input type="radio" name="q5" value="1"> Graph<br>
+        <input type="radio" name="q5" value="2"> Array<br>
+    </div>
+
+    <div class="question">
+        <p>6. What does FIFO stand for?</p>
+        <input type="radio" name="q6" value="0"> First In First Out<br>
+        <input type="radio" name="q6" value="1"> Fast Input Fast Output<br>
+        <input type="radio" name="q6" value="2"> File In File Out<br>
+    </div>
+
+    <div class="question">
+        <p>7. What does LIFO stand for?</p>
+        <input type="radio" name="q7" value="0"> Last In First Out<br>
+        <input type="radio" name="q7" value="1"> Long Input Fast Output<br>
+        <input type="radio" name="q7" value="2"> Large In First Out<br>
+    </div>
+
+    <div class="question">
+        <p>8. Which data structure stores key-value pairs?</p>
+        <input type="radio" name="q8" value="0"> Array<br>
+        <input type="radio" name="q8" value="1"> Stack<br>
+        <input type="radio" name="q8" value="2"> Hash Table<br>
+    </div>
+
+    <div class="question">
+        <p>9. Which data structure uses nodes?</p>
+        <input type="radio" name="q9" value="0"> Array<br>
+        <input type="radio" name="q9" value="1"> Linked List<br>
+        <input type="radio" name="q9" value="2"> Stack<br>
+    </div>
+
+    <div class="question">
+        <p>10. Which data structure is used in BFS?</p>
+        <input type="radio" name="q10" value="0"> Stack<br>
+        <input type="radio" name="q10" value="1"> Queue<br>
+        <input type="radio" name="q10" value="2"> Tree<br>
+    </div>
+
+    <button onclick="submitTest()">Submit Test</button>
+</div>
+
+<!-- RESULT BOX -->
+<div class="container" id="resultBox" style="display:none; text-align:center;">
+    <h2>Test Completed</h2>
+    <h3 id="resultText"></h3>
+    <button onclick="goDashboard()">Back to Dashboard</button>
+</div>
+
+<script>
+function submitTest() {
+    let score = 0;
+
+    const answers = {
+        q1: "1",
+        q2: "1",
+        q3: "2",
+        q4: "0",
+        q5: "2",
+        q6: "0",
+        q7: "0",
+        q8: "2",
+        q9: "1",
+        q10: "1"
+    };
+
+    for (let q in answers) {
+        let selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    document.getElementById("testBox").style.display = "none";
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("resultText").innerText =
+        "Your Score: " + score + " / 10";
+}
+
+function goDashboard() {
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
